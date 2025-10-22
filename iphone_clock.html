@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone 15 Pro Clock</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(ellipse at center, #0a0a0a 0%, #000000 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .iphone-clock {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+                   "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.25),
+        0 0 24px rgba(255, 255, 255, 0.15);
+      font-size: 96px;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      text-align: center;
+      user-select: none;
+      display: inline-block;
+    }
+    @media (max-width: 600px) {
+      .iphone-clock {
+        font-size: 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="iphone-clock" class="iphone-clock" data-format="24">
+    <span class="time">--:--</span>
+  </div>
+  <script>
+    (function(){
+      const el = document.getElementById('iphone-clock');
+      if (!el) return;
+      const timeEl = el.querySelector('.time');
+      const format = el.dataset.format === '12' ? 12 : 24;
+      function pad(n){ return n.toString().padStart(2,'0'); }
+      function update(){
+        const now = new Date();
+        let h = now.getHours();
+        let ampm = '';
+        if (format === 12){
+          ampm = h >= 12 ? ' PM' : ' AM';
+          h = h % 12 || 12;
+        }
+        const m = now.getMinutes();
+        timeEl.textContent = `${pad(h)}:${pad(m)}${ampm}`;
+        setTimeout(update, 1000 - now.getMilliseconds());
+      }
+      update();
+    })();
+  </script>
+</body>
+</html>
